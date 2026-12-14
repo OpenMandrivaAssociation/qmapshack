@@ -1,0 +1,29 @@
+The desktop file list is never set. install(FILES) with an empty list
+makes CMake reject the rule, and the desktop files are already installed
+from the top-level CMakeLists.txt.
+--- a/src/qmapshack/CMakeLists.txt
++++ b/src/qmapshack/CMakeLists.txt
+@@ -1255,7 +1255,9 @@
+ 
+ if (UNIX AND NOT WIN32 AND NOT APPLE)
+     install(FILES   ${${APPLICATION_NAME}_QM_FILES}         DESTINATION     ${DATA_INSTALL_PREFIX}/${APPLICATION_NAME}/translations)
+-    install(FILES   ${${APPLICATION_NAME}_DESKTOP_FILES}    DESTINATION     ${XDG_APPS_DIR})
++    if(${APPLICATION_NAME}_DESKTOP_FILES)
++        install(FILES   ${${APPLICATION_NAME}_DESKTOP_FILES}    DESTINATION     ${XDG_APPS_DIR})
++    endif()
+ endif (UNIX AND NOT WIN32 AND NOT APPLE)
+ if(WIN32)
+     qt_generate_deploy_app_script(
+--- a/src/qmaptool/CMakeLists.txt
++++ b/src/qmaptool/CMakeLists.txt
+@@ -306,7 +306,9 @@
+ 
+ if (UNIX AND NOT WIN32 AND NOT APPLE)
+     install(FILES   ${${APPLICATION_NAME}_QM_FILES}         DESTINATION     ${DATA_INSTALL_PREFIX}/${APPLICATION_NAME}/translations)
+-    install(FILES   ${${APPLICATION_NAME}_DESKTOP_FILES}    DESTINATION     ${XDG_APPS_DIR})
++    if(${APPLICATION_NAME}_DESKTOP_FILES)
++        install(FILES   ${${APPLICATION_NAME}_DESKTOP_FILES}    DESTINATION     ${XDG_APPS_DIR})
++    endif()
+ endif (UNIX AND NOT WIN32 AND NOT APPLE)
+ if(WIN32)
+     qt_generate_deploy_app_script(
