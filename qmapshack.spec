@@ -100,7 +100,10 @@ QMapShack. Raster maps can also be exported as Garmin IMG.
 #---------------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n qmapshack-V_%{version} -a1 -a2
+# setup keeps only one additional source number, so extract both tarballs here.
+%autosetup -p1 -n qmapshack-V_%{version}
+tar -xf %{SOURCE1}
+tar -xf %{SOURCE2}
 
 %build
 %cmake \
